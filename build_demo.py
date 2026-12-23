@@ -385,7 +385,7 @@ class Builder:
     def header(self):
         return f"""
 <h1>{esc(TITLE)}</h1>
-<p class="sub">Audio samples. Anonymous supplementary material. These samples are for ICLR submission only.</p>
+<p class="sub">Audio samples. Anonymous supplementary material.</p>
 <p class="lead">Chorus assigns a weight-shared single-speaker TTS model to each speaker and connects the models through a communication block whose computation does not depend on the number of speakers, so the number of speakers is chosen at inference time. Each model generates one audio channel for its speaker. Chorus keeps the infilling objective of its base model, F5-TTS: each model receives the audio of its channel, a mask over the frames to generate, and a text input in which special tokens mark the turns of that speaker. Choosing which frames are masked and how the transcript is structured gives the settings below: generation of all channels from a transcript, generation of one channel given the recorded audio of the other speaker (response generation), and generation with turn timing given either by explicit start and end times (timestamp mode) or by the turn order alone (turn-order mode).</p>
 <img class="fig" src="assets/architecture.png" alt="(a) Chorus with two weight-shared single-speaker TTS models, one channel per speaker, joined by a TAC block after every DiT block; (b) the TAC block: transform, average over speakers, concatenate, gated residual">
 <div class="note"><b>Listening notes.</b> Chorus generates one channel per speaker. <b>Mix</b> is the sum of the channels, the single-channel mixture that the paper evaluates. The speaker buttons play one channel alone. The activity strips show where each channel contains speech, computed with the voice activity detection (VAD) of pyannote. Audio is 24 kHz WAV. Headphones recommended.</div>
@@ -395,7 +395,7 @@ class Builder:
     def footer(self):
         return """
 <footer>
-<p>These samples are for ICLR submission only.</p>
+
 </footer>
 """
 
